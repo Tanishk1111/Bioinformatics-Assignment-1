@@ -1,0 +1,6 @@
+# Plasmid Designer - CLI runs with Python 3.10+ stdlib only
+# Web app requires:
+streamlit>=1.28
+biopython>=1.81
+matplotlib>=3.7
+dna_features_viewer>=3.1
