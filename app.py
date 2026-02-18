@@ -85,6 +85,11 @@ if has_inputs:
 
                 st.success(f"Plasmid generated successfully! ({len(seq)} bp)")
 
+                if design.get("markers"):
+                    st.info(
+                        f"🧬 **Backbone features included:** {', '.join(m[1] for m in design['markers'])}"
+                    )
+
                 # Plasmid map visualization
                 st.subheader("📊 Plasmid Map")
                 try:

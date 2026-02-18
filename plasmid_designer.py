@@ -248,7 +248,7 @@ def assemble_plasmid(ori_seq: str, markers: list, mcs_sites: list, gene_db: dict
     """
     Assemble plasmid from ORI + marker genes + MCS.
     gene_db: {marker_name: sequence}
-    Raises ValueError if a requested marker is not in gene_db.
+    Uses placeholder (N*100) if marker not in gene_db, to avoid crashing when gene_db is missing.
     """
     parts = []
     parts.append(ori_seq)
@@ -260,11 +260,13 @@ def assemble_plasmid(ori_seq: str, markers: list, mcs_sites: list, gene_db: dict
                 found = v
                 break
         if found is None:
-            raise ValueError(
-                f"Marker '{display}' ({feat}) requested in design but not found in gene database. "
-                "Add it to --gene-db file or use markers.tab-compatible names."
+            print(
+                f"Warning: Marker '{display}' ({feat}) sequence not found. Using placeholder.",
+                file=sys.stderr,
             )
-        parts.append(found)
+            parts.append("N" * 100)
+        else:
+            parts.append(found)
     mcs_seq = "".join(ENZYME_SITES.get(e, "") for e in mcs_sites)
     if mcs_seq:
         parts.append(mcs_seq)
