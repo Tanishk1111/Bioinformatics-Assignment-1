@@ -1,5 +1,7 @@
 # Plasmid Vector Designer
 
+**[Live Web App](https://bioinformatics-assignment-1-nsorywope6q9koslje2bxh.streamlit.app)** · Try it in your browser—no installation required.
+
 A Python CLI tool and **Streamlit web app** that automates the creation of plasmid vectors tailored for specific organisms. It finds the Origin of Replication (ORI) in input sequences, handles marker lookup, and performs plasmid assembly or editing including restriction site logic.
 
 ## Features
